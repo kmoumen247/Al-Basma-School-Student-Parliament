@@ -1,0 +1,6 @@
+@extends('layouts.admin')
+@section('title','إدارة الأنشطة')
+@section('content')
+<div style="display:flex;justify-content:space-between;align-items:center"><h1>الأنشطة والأخبار</h1><a class="btn btn-primary" href="{{ route('admin.activities.create') }}">إضافة نشاط</a></div>@if(session('success'))<div class="success">{{ session('success') }}</div>@endif
+<div class="table-wrap"><table class="admin-table"><thead><tr><th>العنوان</th><th>التصنيف</th><th>التاريخ</th><th>الحالة</th><th>الإجراءات</th></tr></thead><tbody>@forelse($activities as $activity)<tr><td>{{ $activity->title }}</td><td>{{ $activity->category }}</td><td>{{ $activity->activity_date->translatedFormat('d M Y') }}</td><td>{{ $activity->is_published?'منشور':'مخفي' }}</td><td><a style="color:var(--blue);font-weight:800" href="{{ route('admin.activities.edit',$activity) }}">تعديل</a><form style="display:inline" method="POST" action="{{ route('admin.activities.destroy',$activity) }}" onsubmit="return confirm('هل تريد حذف هذا النشاط؟')">@csrf @method('DELETE')<button style="border:0;background:none;color:#c62828;margin-right:12px;cursor:pointer" type="submit">حذف</button></form></td></tr>@empty<tr><td colspan="5">لا توجد أنشطة.</td></tr>@endforelse</tbody></table></div>{{ $activities->links() }}
+@endsection

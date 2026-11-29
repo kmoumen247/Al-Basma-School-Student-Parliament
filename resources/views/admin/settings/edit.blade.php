@@ -1,0 +1,14 @@
+@extends('layouts.admin')
+@section('title','إدارة معلومات الموقع')
+@section('content')
+<h1>إدارة معلومات الموقع</h1>@if(session('success'))<div class="success">{{ session('success') }}</div>@endif
+@if($errors->any())<div class="error" role="alert">@foreach($errors->all() as $error)<div>{{ $error }}</div>@endforeach</div>@endif
+<form class="admin-form" method="POST" action="{{ route('admin.settings.update') }}">@csrf @method('PUT')
+<div class="form-grid"><div class="field"><label>اسم المدرسة</label><input name="school_name" value="{{ old('school_name', $settings['school_name']) }}"></div><div class="field"><label>اسم البرلمان</label><input name="parliament_name" value="{{ old('parliament_name', $settings['parliament_name']) }}"></div></div>
+<div class="field" style="margin-top:16px"><label>عنوان القسم الرئيسي</label><input name="hero_title" value="{{ old('hero_title', $settings['hero_title']) }}"></div><div class="field" style="margin-top:16px"><label>العنوان الفرعي</label><input name="hero_subtitle" value="{{ old('hero_subtitle', $settings['hero_subtitle']) }}"></div><div class="field" style="margin-top:16px"><label>وصف القسم الرئيسي</label><textarea name="hero_description">{{ old('hero_description', $settings['hero_description']) }}</textarea></div>
+<div class="field" style="margin-top:16px"><label>عنوان قسم التعريف</label><input name="about_title" value="{{ old('about_title', $settings['about_title']) }}"></div><div class="field" style="margin-top:16px"><label>نبذة عن البرلمان</label><textarea name="about_description">{{ old('about_description', $settings['about_description']) }}</textarea></div>
+<div class="field" style="margin-top:16px"><label>رؤيتنا</label><textarea name="vision">{{ old('vision', $settings['vision']) }}</textarea></div><div class="field" style="margin-top:16px"><label>رسالتنا</label><textarea name="mission">{{ old('mission', $settings['mission']) }}</textarea></div><div class="field" style="margin-top:16px"><label>قيمنا</label><textarea name="values">{{ old('values', $settings['values']) }}</textarea></div>
+<div class="form-grid" style="margin-top:16px"><div class="field"><label>البريد الإلكتروني</label><input type="email" name="contact_email" value="{{ old('contact_email', $settings['contact_email']) }}"></div><div class="field"><label>رقم التواصل</label><input name="contact_phone" value="{{ old('contact_phone', $settings['contact_phone']) }}"></div></div>
+<div class="form-grid" style="margin-top:16px"><div class="field"><label>رابط فيسبوك</label><input type="url" name="facebook_url" value="{{ old('facebook_url', $settings['facebook_url']) }}"></div><div class="field"><label>رابط إنستغرام</label><input type="url" name="instagram_url" value="{{ old('instagram_url', $settings['instagram_url']) }}"></div></div>
+<button class="btn btn-primary" type="submit" style="margin-top:20px">حفظ الإعدادات</button></form>
+@endsection
